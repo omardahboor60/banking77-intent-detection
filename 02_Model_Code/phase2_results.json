@@ -1,0 +1,143 @@
+{
+  "ablation": [
+    {
+      "Preprocessing": "Phase 1 cleaning",
+      "CV accuracy": 0.8812,
+      "Std": 0.0051,
+      "CV macro F1": 0.8796
+    },
+    {
+      "Preprocessing": "Refined cleaning",
+      "CV accuracy": 0.8836,
+      "Std": 0.0047,
+      "CV macro F1": 0.8819
+    },
+    {
+      "Preprocessing": "Refined + stop-word removal",
+      "CV accuracy": 0.8551,
+      "Std": 0.0072,
+      "CV macro F1": 0.8501
+    },
+    {
+      "Preprocessing": "Refined + stemming",
+      "CV accuracy": 0.8916,
+      "Std": 0.0056,
+      "CV macro F1": 0.8896
+    },
+    {
+      "Preprocessing": "Refined + lemmatization",
+      "CV accuracy": 0.8903,
+      "Std": 0.0063,
+      "CV macro F1": 0.8877
+    }
+  ],
+  "validation": {
+    "Majority class": {
+      "Accuracy": 0.0187,
+      "Macro Precision": 0.0002,
+      "Macro Recall": 0.013,
+      "Macro F1": 0.0005
+    },
+    "Baseline: BoW + Naive Bayes": {
+      "Accuracy": 0.8088,
+      "Macro Precision": 0.8368,
+      "Macro Recall": 0.7773,
+      "Macro F1": 0.7851
+    },
+    "Word TF-IDF + Logistic Regression": {
+      "Accuracy": 0.9094,
+      "Macro Precision": 0.917,
+      "Macro Recall": 0.9069,
+      "Macro F1": 0.9088
+    },
+    "Word TF-IDF + Linear SVM": {
+      "Accuracy": 0.9041,
+      "Macro Precision": 0.909,
+      "Macro Recall": 0.9036,
+      "Macro F1": 0.9037
+    },
+    "Word+Char TF-IDF + Linear SVM": {
+      "Accuracy": 0.9174,
+      "Macro Precision": 0.9221,
+      "Macro Recall": 0.9184,
+      "Macro F1": 0.9181
+    }
+  },
+  "test": {
+    "Baseline: BoW + Naive Bayes": {
+      "Accuracy": 0.7857,
+      "Macro Precision": 0.8215,
+      "Macro Recall": 0.7857,
+      "Macro F1": 0.7744
+    },
+    "Our model: TF-IDF + Linear SVM": {
+      "Accuracy": 0.9101,
+      "Macro Precision": 0.913,
+      "Macro Recall": 0.9101,
+      "Macro F1": 0.9102
+    }
+  },
+  "best_C": 1,
+  "cv_f1": 0.9003,
+  "train_matrix": [
+    8502,
+    25577
+  ],
+  "word_features": 16823,
+  "final_features": 27476,
+  "overlap": 46,
+  "acc_no_overlap": 0.9087,
+  "errors": 277,
+  "weakest": {
+    "top_up_failed": 0.725,
+    "balance_not_updated_after_bank_transfer": 0.75,
+    "pending_transfer": 0.773,
+    "card_not_working": 0.8,
+    "transfer_not_received_by_recipient": 0.81,
+    "failed_transfer": 0.814,
+    "topping_up_by_card": 0.831,
+    "fiat_currency_support": 0.838
+  },
+  "pairs": [
+    [
+      "balance_not_updated_after_bank_transfer",
+      "transfer_not_received_by_recipient",
+      5
+    ],
+    [
+      "card_arrival",
+      "card_delivery_estimate",
+      5
+    ],
+    [
+      "pending_transfer",
+      "failed_transfer",
+      4
+    ],
+    [
+      "pending_top_up",
+      "top_up_failed",
+      4
+    ],
+    [
+      "fiat_currency_support",
+      "exchange_via_app",
+      4
+    ],
+    [
+      "top_up_failed",
+      "top_up_reverted",
+      4
+    ],
+    [
+      "card_payment_not_recognised",
+      "compromised_card",
+      3
+    ],
+    [
+      "disposable_card_limits",
+      "get_disposable_virtual_card",
+      3
+    ]
+  ]
+}
